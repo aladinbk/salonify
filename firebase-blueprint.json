@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "Salon": {
+      "title": "Salon",
+      "description": "A hair salon on the platform",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the salon" },
+        "slug": { "type": "string", "description": "Unique URL slug for the salon" },
+        "logo": { "type": "string", "description": "URL to the salon logo" },
+        "contact": { "type": "string", "description": "Contact phone number" },
+        "email": { "type": "string", "format": "email", "description": "Public contact email" },
+        "aiInstructions": { "type": "string", "description": "Custom instructions for the AI chatbot" },
+        "ownerId": { "type": "string", "description": "UID of the salon owner" },
+        "address": { "type": "string", "description": "Physical address" }
+      },
+      "required": ["name", "slug", "ownerId"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A service offered by a salon",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "description": "ID of the parent salon" },
+        "name": { "type": "string", "description": "Service name" },
+        "price": { "type": "number", "description": "Price of the service" },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "category": { "type": "string", "description": "Category (e.g., Haircut, Color)" }
+      },
+      "required": ["salonId", "name", "price"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "A staff member at a salon",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "description": "ID of the parent salon" },
+        "name": { "type": "string", "description": "Employee name" },
+        "role": { "type": "string", "description": "Job title" },
+        "photo": { "type": "string", "description": "URL to photo" }
+      },
+      "required": ["salonId", "name"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A booking made by a customer",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "description": "ID of the salon" },
+        "customerId": { "type": "string", "description": "ID of the customer" },
+        "employeeId": { "type": "string", "description": "ID of the employee" },
+        "serviceId": { "type": "string", "description": "ID of the service" },
+        "date": { "type": "string", "format": "date", "description": "ISO date string" },
+        "time": { "type": "string", "description": "Time slot (e.g., 10:00)" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "totalPrice": { "type": "number" }
+      },
+      "required": ["salonId", "serviceId", "date", "time"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "A customer profile within a salon context",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "description": "ID of the salon" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "points": { "type": "number", "description": "Loyalty points" },
+        "uid": { "type": "string", "description": "Firebase Auth UID if registered" }
+      },
+      "required": ["salonId", "name"]
+    }
+  },
+  "firestore": {
+    "/salons": { "schema": "Salon", "description": "List of all salons" },
+    "/salons/{salonId}/services": { "schema": "Service", "description": "Services for a specific salon" },
+    "/salons/{salonId}/employees": { "schema": "Employee", "description": "Employees for a specific salon" },
+    "/salons/{salonId}/appointments": { "schema": "Appointment", "description": "Appointments for a specific salon" },
+    "/salons/{salonId}/customers": { "schema": "Customer", "description": "Customers for a specific salon" }
+  }
+}
